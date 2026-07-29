@@ -1,0 +1,620 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Year 6 - Lesson 20 - Translation - Engineer Nadeim</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka+One&family=Baloo+2:wght@400;500;600;700;800&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#eef3fb;--main:#1E5AA8;--teal:#00A896;--blue:#123B72;--purple:#7B61FF;--yellow:#F5B700;--green:#2AA876;--red:#F25F5C;--orange:#4D96FF;--gold:#F5B700;--text:#213547;--shadow:0 8px 32px rgba(30,90,168,0.15);}
+*{box-sizing:border-box;margin:0;padding:0;}
+body{font-family:'Nunito','Segoe UI',Arial,sans-serif;background:var(--bg);min-height:100vh;overflow-x:hidden;}
+.bg-shapes{position:fixed;top:0;left:0;width:100%;height:100%;pointer-events:none;z-index:0;overflow:hidden;}
+.shape{position:absolute;opacity:0.07;animation:float 7s ease-in-out infinite;}
+.shape:nth-child(1){width:130px;height:130px;background:var(--main);border-radius:50%;top:4%;left:3%;}
+.shape:nth-child(2){width:90px;height:90px;background:var(--teal);top:12%;right:5%;transform:rotate(45deg);}
+.shape:nth-child(3){width:70px;height:70px;background:var(--blue);border-radius:50%;bottom:20%;left:2%;}
+.shape:nth-child(4){width:100px;height:100px;background:var(--gold);bottom:8%;right:4%;clip-path:polygon(50% 0%,0% 100%,100% 100%);}
+.shape:nth-child(5){width:60px;height:60px;background:var(--orange);top:48%;left:1%;border-radius:30% 70% 70% 30%/30% 30% 70% 70%;}
+.shape:nth-child(6){width:55px;height:55px;background:var(--purple);top:35%;right:1%;transform:rotate(30deg);}
+@keyframes float{0%,100%{transform:translateY(0);}50%{transform:translateY(-18px);}}
+.header{background:linear-gradient(135deg,#1E5AA8 0%,#123B72 60%,#7B61FF 100%);padding:18px 20px 14px;text-align:center;position:relative;z-index:10;box-shadow:0 4px 20px rgba(30,90,168,0.35);}
+.brand{font-family:'Fredoka One',cursive;color:var(--yellow);font-size:1.1rem;letter-spacing:1px;}
+.brand-phone{color:rgba(255,255,255,0.85);font-size:0.78rem;font-weight:700;}
+.header-title{font-family:'Fredoka One',cursive;color:white;font-size:1.28rem;margin-top:4px;text-shadow:2px 2px 0 rgba(0,0,0,0.15);}
+.header-sub{color:rgba(255,255,255,0.9);font-size:0.82rem;font-weight:700;margin-top:2px;}
+.screen{display:none;position:relative;z-index:5;}
+.screen.active{display:block;}
+.intro-screen{min-height:calc(100vh - 110px);display:flex;align-items:center;justify-content:center;padding:30px 20px;}
+.intro-card{background:white;border-radius:28px;padding:36px 28px;box-shadow:var(--shadow);max-width:440px;width:100%;text-align:center;border:3px solid var(--yellow);}
+.intro-title{font-family:'Fredoka One',cursive;color:var(--main);font-size:1.4rem;margin-bottom:10px;}
+.intro-desc{color:var(--text);font-size:0.9rem;line-height:1.7;margin-bottom:16px;}
+.intro-meta{display:flex;justify-content:center;gap:10px;margin-bottom:24px;flex-wrap:wrap;}
+.intro-chip{background:#e8f0ff;color:var(--blue);font-family:'Fredoka One',cursive;font-size:0.8rem;padding:7px 16px;border-radius:50px;}
+.btn-start{background:linear-gradient(135deg,var(--main),var(--orange));color:white;border:none;padding:15px 36px;border-radius:50px;font-family:'Fredoka One',cursive;font-size:1.2rem;cursor:pointer;width:100%;box-shadow:0 6px 20px rgba(232,65,24,0.35);transition:transform .15s;}
+.btn-start:hover{transform:translateY(-2px);}
+.btn-print-quiz{background:none;border:2px solid var(--main);color:var(--main);padding:11px;border-radius:50px;font-family:'Fredoka One',cursive;font-size:0.85rem;cursor:pointer;width:100%;margin-top:10px;}
+.lesson-screen{padding:14px;max-width:720px;margin:0 auto;}
+.gr-banner{background:linear-gradient(135deg,var(--main),var(--orange));border-radius:18px;padding:16px 18px;margin-bottom:14px;text-align:center;color:white;}
+.gr-banner-title{font-family:'Fredoka One',cursive;font-size:1.3rem;}
+.gr-banner-sub{font-size:0.82rem;font-weight:700;opacity:.9;margin-top:4px;}
+.lesson-top{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:12px;background:white;border-radius:18px;padding:11px 16px;box-shadow:var(--shadow);flex-wrap:wrap;}
+.topics-done{font-family:'Baloo 2',cursive;font-size:0.75rem;color:var(--main);background:#e8f0ff;padding:5px 11px;border-radius:50px;font-weight:700;}
+.btn-listen{background:linear-gradient(135deg,var(--teal),var(--main));color:white;border:none;padding:8px 15px;border-radius:50px;font-family:'Fredoka One',cursive;font-size:0.78rem;cursor:pointer;transition:transform .15s;}
+.btn-listen:hover{transform:translateY(-1px);}
+.btn-listen.speaking{background:linear-gradient(135deg,var(--red),var(--purple));}
+.try-yourself{background:#F1EEFF;border:2px dashed var(--purple);border-radius:16px;padding:16px;margin:14px 0;}
+.try-yourself .ty-title-row{display:flex;align-items:center;gap:8px;margin-bottom:4px;}
+.try-yourself .ty-title{font-family:'Fredoka One',cursive;color:var(--purple);font-size:0.95rem;}
+.ty-subtitle{font-family:'Baloo 2',cursive;font-size:0.78rem;color:#6b5fc7;font-weight:700;margin-bottom:12px;}
+.ty-q-card{background:white;border-radius:14px;padding:14px 16px;margin-bottom:10px;box-shadow:0 3px 10px rgba(123,97,255,0.08);}
+.ty-q-card:last-child{margin-bottom:0;}
+.ty-q-card .ty-question{font-size:0.88rem;font-weight:800;color:#213547;margin-bottom:10px;}
+.ty-row{display:flex;gap:8px;align-items:center;flex-wrap:wrap;}
+.ty-row input{flex:1;min-width:120px;padding:10px 14px;border:2px solid #e6e0fa;border-radius:10px;font-family:'Baloo 2',cursive;font-size:0.88rem;background:#faf9ff;}
+.ty-row input:focus{outline:none;border-color:var(--purple);}
+.ty-row button{background:var(--purple);color:white;border:none;padding:10px 20px;border-radius:10px;font-family:'Fredoka One',cursive;font-size:0.82rem;cursor:pointer;white-space:nowrap;}
+.ty-feedback{margin-top:8px;font-size:0.83rem;font-weight:700;display:none;}
+.ty-feedback.ok{color:#1e7b17;display:block;}
+.ty-feedback.bad{color:var(--red);display:block;}
+.ty-row{display:flex;gap:8px;align-items:center;flex-wrap:wrap;}
+.ty-row input{flex:1;min-width:120px;padding:9px 12px;border:2px solid #e6d8ab;border-radius:10px;font-family:'Baloo 2',cursive;font-size:0.9rem;}
+.ty-row button{background:var(--main);color:white;border:none;padding:9px 16px;border-radius:10px;font-family:'Fredoka One',cursive;font-size:0.8rem;cursor:pointer;}
+.ty-feedback{margin-top:8px;font-size:0.85rem;font-weight:700;display:none;}
+.ty-feedback.ok{color:#1e7b17;display:block;}
+.ty-feedback.bad{color:var(--red);display:block;}
+.fm-widget{background:#EAF2FF;border:2px dashed var(--orange);border-radius:16px;padding:16px;margin:14px 0;}
+.fm-title{font-family:'Fredoka One',cursive;color:#2f6fd6;font-size:0.9rem;margin-bottom:12px;text-align:center;}
+.fm-row{display:flex;align-items:center;justify-content:center;gap:6px;flex-wrap:wrap;margin-bottom:12px;}
+.fm-box{background:white;border-radius:12px;padding:8px 10px;text-align:center;box-shadow:0 3px 8px rgba(77,150,255,0.15);min-width:64px;}
+.fm-box label{display:block;font-family:'Baloo 2',cursive;font-size:0.65rem;color:#8a96a8;margin-bottom:4px;}
+.fm-box input{width:56px;padding:5px;border:2px solid #dfe6f2;border-radius:8px;font-family:'Baloo 2',cursive;font-size:0.9rem;text-align:center;}
+.fm-box select{padding:5px;border:2px solid #dfe6f2;border-radius:8px;font-family:'Baloo 2',cursive;font-size:0.9rem;margin-bottom:4px;}
+.fm-output{background:#E4FBF7;}
+.fm-output div{font-family:'Fredoka One',cursive;font-size:1.3rem;color:#00806e;min-width:50px;transition:transform .2s;}
+.fm-arrow{font-size:1.2rem;color:#4D96FF;}
+.fm-run-btn{display:block;margin:0 auto;background:linear-gradient(135deg,#4D96FF,#1E5AA8);color:white;border:none;padding:10px 24px;border-radius:50px;font-family:'Fredoka One',cursive;font-size:0.85rem;cursor:pointer;}
+.lesson-counter{font-family:'Fredoka One',cursive;color:var(--main);font-size:0.92rem;}
+.lesson-progress-wrap{width:100%;height:10px;background:#fde8e4;border-radius:10px;margin-bottom:14px;overflow:hidden;}
+.lesson-progress-fill{height:100%;background:linear-gradient(90deg,var(--main),var(--orange));border-radius:10px;transition:width .4s ease;}
+.lesson-card{background:white;border-radius:22px;padding:22px 18px;box-shadow:var(--shadow);margin-bottom:12px;}
+.slide-title{font-family:'Fredoka One',cursive;font-size:1.18rem;color:var(--main);margin-bottom:14px;}
+.slide-body p{font-size:0.92rem;line-height:1.75;color:var(--text);margin-bottom:10px;}
+.slide-body strong{color:var(--main);}
+.info-box{border-radius:16px;padding:14px 16px;margin:12px 0;}
+.info-box.red{background:#fde8e4;border-left:5px solid var(--red);}
+.info-box.blue{background:#e8f0ff;border-left:5px solid var(--blue);}
+.info-box.teal{background:#e0f4ff;border-left:5px solid var(--teal);}
+.info-box.yellow{background:#fffbe6;border:2px solid var(--yellow);}
+.info-box.green{background:#e6f9e4;border-left:5px solid var(--green);}
+.info-box.orange{background:#fff4ee;border-left:5px solid var(--orange);}
+.info-box.purple{background:#f3eeff;border-left:5px solid var(--purple);}
+.ib-title{font-family:'Fredoka One',cursive;font-size:0.98rem;margin-bottom:8px;}
+.info-box.red .ib-title{color:var(--red);}
+.info-box.blue .ib-title{color:var(--blue);}
+.info-box.teal .ib-title{color:var(--teal);}
+.info-box.yellow .ib-title{color:#7d5a00;}
+.info-box.green .ib-title{color:#1e7b17;}
+.info-box.orange .ib-title{color:var(--orange);}
+.info-box.purple .ib-title{color:var(--purple);}
+.info-box p,.info-box li{font-size:0.88rem;line-height:1.7;color:var(--text);}
+.info-box ul,.info-box ol{margin-left:18px;}
+.ex-box{background:#fde8e4;border-left:5px solid var(--main);border-radius:14px;padding:13px 16px;margin:12px 0;}
+.ex-title{font-family:'Fredoka One',cursive;color:var(--main);font-size:0.95rem;margin-bottom:8px;}
+.ex-step{margin-bottom:5px;font-size:0.87rem;color:var(--text);}
+.math-line{font-family:'Courier New',monospace;font-size:0.96rem;font-weight:800;color:var(--blue);background:#e8f0ff;border-radius:8px;padding:7px 12px;margin:5px 0;display:inline-block;}
+.data-table{width:100%;border-collapse:collapse;margin:10px 0;}
+.data-table td{padding:7px 10px;font-size:0.85rem;font-weight:700;border-bottom:1px solid #eee;}
+.data-table td.a{color:var(--purple);}
+.data-table td.b{color:var(--main);text-align:right;}
+.lesson-nav{display:flex;gap:10px;margin-top:12px;}
+.btn-lesson{flex:1;border:none;padding:14px;border-radius:50px;font-family:'Fredoka One',cursive;font-size:1rem;cursor:pointer;transition:transform .15s;}
+.btn-lesson.back{background:#fde8e4;color:var(--main);}
+.btn-lesson.fwd{background:linear-gradient(135deg,var(--teal),var(--blue));color:white;box-shadow:0 6px 18px rgba(0,151,230,0.3);}
+.btn-lesson:hover{transform:translateY(-2px);}
+.btn-lesson:disabled{opacity:.35;cursor:default;transform:none;}
+.ask-box{background:white;border-radius:20px;padding:16px 18px;box-shadow:var(--shadow);margin-top:14px;text-align:center;}
+.ask-box p{font-size:0.85rem;color:#636e72;font-weight:700;margin-bottom:10px;}
+.ask-box a{display:inline-block;background:linear-gradient(135deg,#25D366,#128C7E);color:white;text-decoration:none;padding:10px 20px;border-radius:50px;font-family:'Fredoka One',cursive;font-size:0.85rem;}
+@media print{
+  @page{size:A4;margin:12mm;}
+  *{-webkit-print-color-adjust:exact !important;print-color-adjust:exact !important;color-adjust:exact !important;}
+  body{background:var(--bg) !important;}
+  .bg-shapes,.intro-screen,.lesson-top,.lesson-progress-wrap,.lesson-nav,.ask-box{display:none !important;}
+  #lessonScreen{display:block !important;}
+  .lesson-screen{max-width:100%;padding:0;margin:0;}
+  #printContainer{display:block !important;}
+  #lessonCardContent{display:none !important;}
+  .header{position:static !important;}
+  .print-page{page-break-after:always;padding-top:10px;}
+  .print-page:first-child{padding-top:0;}
+  .print-page:last-child{page-break-after:auto;}
+  .print-page .gr-banner{margin-bottom:12px;}
+  .try-yourself .ty-next-btn,.btn-listen,.ty-row button{display:none !important;}
+}
+#printContainer{display:none;}
+.course-progress{background:white;border-radius:16px;padding:10px 16px;margin-bottom:10px;box-shadow:var(--shadow);}
+.course-progress-row{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;}
+.course-progress-label{font-family:'Baloo 2',cursive;font-size:0.78rem;color:var(--main);font-weight:700;}
+.course-progress-pct{font-family:'Fredoka One',cursive;font-size:0.78rem;color:var(--teal);}
+.course-progress-bar{width:100%;height:8px;background:#eef3fb;border-radius:10px;overflow:hidden;}
+.course-progress-fill{height:100%;background:linear-gradient(90deg,var(--teal),var(--main));border-radius:10px;}
+</style>
+</head>
+<body>
+<div class="bg-shapes"><div class="shape"></div><div class="shape"></div><div class="shape"></div><div class="shape"></div><div class="shape"></div><div class="shape"></div></div>
+
+<div class="header">
+  <div class="brand">Engineer Nadeim</div>
+  <div class="brand-phone">01061782782</div>
+  <div class="header-title">Year 6 Maths - Lesson 20</div>
+  <div class="header-sub">Term 1 - Topic 5: Position and Direction</div>
+</div>
+
+<div id="introScreen" class="screen active">
+  <div class="intro-screen">
+    <div class="intro-card">
+      <div class="intro-title">Lesson 20: Translation</div>
+      <div class="intro-desc">Learn how to translate points and shapes horizontally and vertically, and use positive and negative numbers to describe the movement - including an interactive translation visualiser to try out for yourself!</div>
+      <div class="intro-meta">
+        <div class="intro-chip">5 slides</div>
+        <div class="intro-chip">Lesson 20 of 51</div>
+      </div>
+      <button class="btn-start" onclick="_start()">Start</button>
+      <button class="btn-print-quiz" onclick="_printAll()">🖨️ Print this lesson (one slide per page)</button>
+    </div>
+  </div>
+</div>
+
+<div id="lessonScreen" class="screen">
+  <div class="lesson-screen">
+    <div class="course-progress">
+      <div class="course-progress-row">
+        <div class="course-progress-label">📚 Course Progress: Lesson 20 of 51</div>
+        <div class="course-progress-pct">39%</div>
+      </div>
+      <div class="course-progress-bar"><div class="course-progress-fill" style="width:39%;"></div></div>
+    </div>
+    <div class="gr-banner">
+      <div class="gr-banner-title">Lesson 20: Translation</div>
+      <div class="gr-banner-sub">Learn it here, then open the quiz file when you're ready</div>
+    </div>
+    <div class="lesson-top">
+      <div class="lesson-counter">Slide <span id="lessonNum">1</span> of <span id="lessonTotal">1</span></div>
+      <div class="topics-done" id="topicsDone">0 of 5 topics done</div>
+      <button class="btn-listen" id="btnListen" onclick="_toggleSpeak()">🔊 Listen</button>
+    </div>
+    <div class="lesson-progress-wrap"><div class="lesson-progress-fill" id="lessonProgressFill"></div></div>
+    <div class="lesson-card" id="lessonCardContent"></div>
+    <div class="lesson-nav">
+      <button class="btn-lesson back" id="btnLessonBack" onclick="_lb()">Back</button>
+      <button class="btn-lesson fwd" id="btnLessonFwd" onclick="_lf()">Next</button>
+    </div>
+    <div class="ask-box">
+      <p>Stuck on something in this lesson? Send a message and describe what's confusing you.</p>
+      <a href="https://wa.me/201061782782?text=Hi%2C%20I%20need%20help%20understanding%20part%20of%20Lesson%2020%3A%20Translation" target="_blank">Ask for help</a>
+    </div>
+    <div id="printContainer"></div>
+  </div>
+</div>
+
+<script>
+const _LS=[
+{t:"What is a translation?",h:`
+<div class="slide-body">
+<div class="info-box red"><div class="ib-title">Sliding a shape</div>
+<p>A translation slides a point or shape a certain number of squares horizontally (left/right) and vertically (up/down), without turning or flipping it. A positive number moves right or up; a negative number moves left or down.</p></div>
+<div class="ex-box"><div class="ex-title">Worked example</div>
+<div class="ex-step">Translate the point (1, 2) by 6 units right and 3 units up.</div>
+<div class="ex-step">Add 6 to the x-coordinate and 3 to the y-coordinate.</div>
+<div class="ex-step">Answer: <span class="math-line">(7, 5)</span></div></div>
+<div class="fm-widget">
+  <div class="fm-title">🔧 Try the Translation Visualiser yourself!</div>
+  <div class="fm-row">
+    <div class="fm-box fm-input"><label>x</label><input type="number" id="traX" value="1" style="width:44px;"/></div>
+    <div class="fm-box fm-input"><label>y</label><input type="number" id="traY" value="2" style="width:44px;"/></div>
+    <div class="fm-box fm-input"><label>Right/left</label><input type="number" id="traH" value="6" style="width:44px;"/></div>
+    <div class="fm-box fm-input"><label>Up/down</label><input type="number" id="traV" value="3" style="width:44px;"/></div>
+  </div>
+  <button class="fm-run-btn" onclick="_runTra()">▶ Translate it</button>
+  <svg id="traGrid" viewBox="0 0 340 340" xmlns="http://www.w3.org/2000/svg" style="width:220px;height:220px;background:white;border-radius:10px;display:block;margin:10px auto 0;">
+    <g stroke="#eef1f7" stroke-width="1">
+      <line x1="20" y1="0" x2="20" y2="340"/><line x1="54" y1="0" x2="54" y2="340"/><line x1="88" y1="0" x2="88" y2="340"/><line x1="122" y1="0" x2="122" y2="340"/><line x1="156" y1="0" x2="156" y2="340"/>
+      <line x1="190" y1="0" x2="190" y2="340"/><line x1="224" y1="0" x2="224" y2="340"/><line x1="258" y1="0" x2="258" y2="340"/><line x1="292" y1="0" x2="292" y2="340"/><line x1="326" y1="0" x2="326" y2="340"/>
+      <line x1="0" y1="20" x2="340" y2="20"/><line x1="0" y1="54" x2="340" y2="54"/><line x1="0" y1="88" x2="340" y2="88"/><line x1="0" y1="122" x2="340" y2="122"/><line x1="0" y1="156" x2="340" y2="156"/>
+      <line x1="0" y1="190" x2="340" y2="190"/><line x1="0" y1="224" x2="340" y2="224"/><line x1="0" y1="258" x2="340" y2="258"/><line x1="0" y1="292" x2="340" y2="292"/><line x1="0" y1="326" x2="340" y2="326"/>
+    </g>
+    <line x1="0" y1="170" x2="340" y2="170" stroke="#1E5AA8" stroke-width="2"/>
+    <line x1="170" y1="0" x2="170" y2="340" stroke="#1E5AA8" stroke-width="2"/>
+    <line id="traArrow" x1="204" y1="136" x2="272" y2="68" stroke="#F5B700" stroke-width="2.5" stroke-dasharray="5,4"/>
+    <circle id="traOrigMarker" cx="204" cy="136" r="7" fill="#F25F5C"/>
+    <text id="traOrigLabel" x="204" y="128" font-size="11" fill="#F25F5C" text-anchor="middle" font-weight="bold" font-family="Baloo 2, sans-serif">(1, 2)</text>
+    <circle id="traNewMarker" cx="272" cy="68" r="7" fill="#00A896"/>
+    <text id="traNewLabel" x="272" y="60" font-size="11" fill="#00A896" text-anchor="middle" font-weight="bold" font-family="Baloo 2, sans-serif">(7, 5)</text>
+  </svg>
+</div>
+<div class="try-yourself" id="ty-box-1">
+<div class="ty-title-row"><div class="ty-title">✏️ Try it yourself</div></div>
+<div class="ty-subtitle">Answer these 3 quick questions to check your understanding</div>
+<div id="ty-list-1"></div>
+</div>
+</div>`},
+
+{t:"Positive and negative translations",h:`
+<div class="slide-body">
+<div class="info-box teal"><div class="ib-title">Which way do you move?</div>
+<p>A positive number for the horizontal move means right; a negative number means left. A positive number for the vertical move means up; a negative number means down.</p></div>
+<div class="ex-box"><div class="ex-title">Worked example</div>
+<div class="ex-step">Translate the point (5, 3) by -4 horizontally and -2 vertically.</div>
+<div class="ex-step">-4 means 4 left. -2 means 2 down.</div>
+<div class="ex-step">Answer: <span class="math-line">(5-4, 3-2) = (1, 1)</span></div></div>
+<div class="try-yourself" id="ty-box-2">
+<div class="ty-title-row"><div class="ty-title">✏️ Try it yourself</div></div>
+<div class="ty-subtitle">Answer these 3 quick questions to check your understanding</div>
+<div id="ty-list-2"></div>
+</div>
+</div>`},
+
+{t:"Translating a whole shape",h:`
+<div class="slide-body">
+<div class="info-box purple"><div class="ib-title">Every point moves the same way</div>
+<p>When you translate a shape, every vertex moves by exactly the same horizontal and vertical amount - the shape doesn't change size or turn.</p></div>
+<div class="ex-box"><div class="ex-title">Worked example</div>
+<div class="ex-step">Triangle has vertices A(1,1), B(4,1), C(2,3). Translate it by +6 horizontally and -3 vertically.</div>
+<div class="ex-step">Add 6 to every x, subtract 3 from every y: A(1,1)→(7,-2). B(4,1)→(10,-2). C(2,3)→(8,0).</div>
+<div class="ex-step">Answer: <span class="math-line">A'(7,-2), B'(10,-2), C'(8,0)</span></div></div>
+<div class="try-yourself" id="ty-box-3">
+<div class="ty-title-row"><div class="ty-title">✏️ Try it yourself</div></div>
+<div class="ty-subtitle">Answer these 3 quick questions to check your understanding</div>
+<div id="ty-list-3"></div>
+</div>
+</div>`},
+
+{t:"Describing a translation",h:`
+<div class="slide-body">
+<div class="info-box orange"><div class="ib-title">Working backwards from before and after</div>
+<p>If you're given the position of a shape before and after a translation, you can describe the translation by comparing matching points.</p></div>
+<div class="ex-box"><div class="ex-title">Worked example</div>
+<div class="ex-step">A shape's corner moves from (2, 5) to (6, 1). Describe the translation.</div>
+<div class="ex-step">Horizontal change: 6 - 2 = 4 (right). Vertical change: 1 - 5 = -4 (down).</div>
+<div class="ex-step">Answer: <span class="math-line">4 units right and 4 units down</span></div></div>
+<div class="try-yourself" id="ty-box-4">
+<div class="ty-title-row"><div class="ty-title">✏️ Try it yourself</div></div>
+<div class="ty-subtitle">Answer these 3 quick questions to check your understanding</div>
+<div id="ty-list-4"></div>
+</div>
+</div>`},
+
+{t:"Summary: Translation",h:`
+<div class="slide-body">
+<div class="info-box green"><div class="ib-title">What you've learned</div>
+<ul>
+<li>A translation slides a shape without turning or flipping it.</li>
+<li>Positive numbers move right (horizontal) or up (vertical); negative numbers move left or down.</li>
+<li>Every point of a shape moves by the same horizontal and vertical amount.</li>
+<li>You can describe a translation by comparing a point's position before and after.</li>
+</ul></div>
+<div class="ex-box"><div class="ex-title">Quick recap</div>
+<div class="ex-step">(1,2) translated by (6,3) becomes (7,5). A move from (2,5) to (6,1) is 4 right, 4 down.</div></div>
+<div class="info-box yellow"><div class="ib-title">Congratulations!</div>
+<p>You've finished Lesson 20 - the final lesson of Topic 5: Position and Direction! Open the quiz file next to test what you've learned.</p></div>
+</div>`}
+];
+
+let _li=0;
+let _speaking=false;
+function _start(){document.getElementById('introScreen').classList.remove('active');document.getElementById('lessonScreen').classList.add('active');window.scrollTo(0,0);_rl();}
+function _rl(){
+  _stopSpeak();
+  const s=_LS[_li];
+  document.getElementById('lessonNum').textContent=_li+1;
+  document.getElementById('lessonTotal').textContent=_LS.length;
+  document.getElementById('lessonProgressFill').style.width=((_li+1)/_LS.length*100)+'%';
+  document.getElementById('topicsDone').textContent=_li+' of '+_LS.length+' topics done';
+  document.getElementById('lessonCardContent').innerHTML=`<div class="slide-title">${s.t}</div>${s.h}`;
+  _initAllTY();
+  document.getElementById('btnLessonBack').disabled=_li===0;
+  const f=document.getElementById('btnLessonFwd');
+  if(_li===_LS.length-1){f.textContent='Finish';f.disabled=true;document.getElementById('topicsDone').textContent=_LS.length+' of '+_LS.length+' topics done';}
+  else{f.textContent='Next';f.disabled=false;}
+  window.scrollTo(0,0);
+}
+function _lb(){if(_li>0){_li--;_rl();}}
+function _lf(){if(_li<_LS.length-1){_li++;_rl();}}
+
+function _stopSpeak(){
+  if('speechSynthesis' in window){ window.speechSynthesis.cancel(); }
+  _speaking=false;
+  const b=document.getElementById('btnListen');
+  if(b){ b.textContent='🔊 Listen'; b.classList.remove('speaking'); }
+}
+function _toggleSpeak(){
+  if(!('speechSynthesis' in window)){ alert('Sorry, your browser does not support read-aloud.'); return; }
+  if(_speaking){ _stopSpeak(); return; }
+  const card=document.getElementById('lessonCardContent');
+  const text=card.innerText || card.textContent;
+  const utter=new SpeechSynthesisUtterance(text);
+  utter.rate=0.95; utter.pitch=1.05; utter.lang='en-GB';
+  utter.onend=()=>{ _stopSpeak(); };
+  utter.onerror=()=>{ _stopSpeak(); };
+  window.speechSynthesis.cancel();
+  window.speechSynthesis.speak(utter);
+  _speaking=true;
+  const b=document.getElementById('btnListen');
+  b.textContent='⏸ Stop'; b.classList.add('speaking');
+}
+
+const _TY = {
+  '1': [
+    {q:'Translate the point (2, 3) by 4 units right and 1 unit up. (type as x,y)', a:'6,4'},
+    {q:'Translate the point (0, 0) by 5 units right and 2 units up.', a:'5,2'},
+    {q:'Translate the point (-1, 2) by 3 units right and 4 units up.', a:'2,6'}
+  ],
+  '2': [
+    {q:'Translate the point (5, 3) by -4 horizontally and -2 vertically. (type as x,y)', a:'1,1'},
+    {q:'Translate the point (2, 7) by -6 horizontally and 3 vertically.', a:'-4,10'},
+    {q:'Translate the point (-3, -1) by 5 horizontally and -4 vertically.', a:'2,-5'}
+  ],
+  '3': [
+    {q:'Triangle has vertex A(1,1). Translate it by +6 horizontally and -3 vertically. (type as x,y)', a:'7,-2'},
+    {q:'Rectangle has vertex B(4,1). Translate it by +6 horizontally and -3 vertically.', a:'10,-2'},
+    {q:'Shape has vertex C(2,3). Translate it by +6 horizontally and -3 vertically.', a:'8,0'}
+  ],
+  '4': [
+    {q:'A shape corner moves from (2,5) to (6,1). What is the horizontal change? (type a number, use - for left)', a:'4'},
+    {q:'A shape corner moves from (2,5) to (6,1). What is the vertical change? (type a number, use - for down)', a:'-4'},
+    {q:'A shape corner moves from (-3,4) to (1,0). Describe the horizontal change (a number).', a:'4'}
+  ]
+};
+
+function _renderTYList(id){
+  const pool = _TY[id];
+  const listEl = document.getElementById('ty-list-'+id);
+  if(!listEl) return;
+  let html = '';
+  pool.forEach((item,i)=>{
+    html += `<div class="ty-q-card">
+      <div class="ty-question">${i+1}. ${item.q}</div>
+      <div class="ty-row">
+        <input type="text" id="ty-input-${id}-${i}" placeholder="Your answer"/>
+        <button onclick="_checkTry('${id}',${i})">Check</button>
+      </div>
+      <div class="ty-feedback" id="ty-fb-${id}-${i}"></div>
+    </div>`;
+  });
+  listEl.innerHTML = html;
+}
+function _checkTry(id, i){
+  const item = _TY[id][i];
+  const input=document.getElementById('ty-input-'+id+'-'+i);
+  const fb=document.getElementById('ty-fb-'+id+'-'+i);
+  const given=(input.value||'').replace(/[,\s£]/g,'').toLowerCase().trim();
+  const correct=String(item.a).replace(/[,\s£]/g,'').toLowerCase().trim();
+  if(given===correct){
+    fb.className='ty-feedback ok';
+    fb.textContent='✅ Correct! Well done.';
+  }else{
+    fb.className='ty-feedback bad';
+    fb.textContent='❌ Not quite — the answer is '+item.a+'.';
+  }
+}
+function _initAllTY(){
+  Object.keys(_TY).forEach(id=>{ if(document.getElementById('ty-list-'+id)){ _renderTYList(id); } });
+  if(document.getElementById('traGrid')){ _runTra(); }
+}
+
+function _runTra(){
+  const xEl = document.getElementById('traX');
+  const yEl = document.getElementById('traY');
+  const hEl = document.getElementById('traH');
+  const vEl = document.getElementById('traV');
+  const origMarker = document.getElementById('traOrigMarker');
+  const origLabel = document.getElementById('traOrigLabel');
+  const newMarker = document.getElementById('traNewMarker');
+  const newLabel = document.getElementById('traNewLabel');
+  const arrow = document.getElementById('traArrow');
+  if(!xEl || !origMarker) return;
+  let x = parseFloat(xEl.value), y = parseFloat(yEl.value);
+  let h = parseFloat(hEl.value), v = parseFloat(vEl.value);
+  if(isNaN(x)) x = 0; if(isNaN(y)) y = 0; if(isNaN(h)) h = 0; if(isNaN(v)) v = 0;
+  x = Math.max(-5, Math.min(5, x));
+  y = Math.max(-5, Math.min(5, y));
+  const nx = x + h, ny = y + v;
+
+  const ox = 170 + x*34, oy = 170 - y*34;
+  const px = 170 + nx*34, py = 170 - ny*34;
+
+  origMarker.setAttribute('cx', ox); origMarker.setAttribute('cy', oy);
+  origLabel.setAttribute('x', ox); origLabel.setAttribute('y', oy - 12);
+  origLabel.textContent = '(' + x + ', ' + y + ')';
+
+  newMarker.setAttribute('cx', px); newMarker.setAttribute('cy', py);
+  newLabel.setAttribute('x', px); newLabel.setAttribute('y', py - 12);
+  newLabel.textContent = '(' + nx + ', ' + ny + ')';
+
+  arrow.setAttribute('x1', ox); arrow.setAttribute('y1', oy);
+  arrow.setAttribute('x2', px); arrow.setAttribute('y2', py);
+}
+
+
+function _runFDC(){
+  const nEl = document.getElementById('fdcNum');
+  const dEl = document.getElementById('fdcDen');
+  const outEl = document.getElementById('fdcOutput');
+  if(!nEl || !outEl) return;
+  const n = parseFloat(nEl.value);
+  const d = parseFloat(dEl.value);
+  if(isNaN(n) || isNaN(d) || d===0){ outEl.textContent = '—'; return; }
+  const raw = n / d;
+  let display;
+  const rounded6 = Math.round(raw * 1e6) / 1e6;
+  const decStr = String(rounded6);
+  const decimalPart = decStr.split('.')[1] || '';
+  if(decimalPart.length > 4){
+    display = raw.toFixed(4) + '...';
+  } else {
+    display = String(rounded6);
+  }
+  outEl.textContent = display;
+  outEl.style.transform = 'scale(1.15)';
+  setTimeout(()=>{ outEl.style.transform = 'scale(1)'; }, 200);
+}
+
+function _gcdFD(a, b){ a=Math.abs(a); b=Math.abs(b); while(b){ [a,b]=[b, a%b]; } return a || 1; }
+function _runFD(){
+  const nEl = document.getElementById('fdNum');
+  const dEl = document.getElementById('fdDen');
+  const wEl = document.getElementById('fdWhole');
+  const outEl = document.getElementById('fdOutput');
+  if(!nEl || !outEl) return;
+  const n = parseInt(nEl.value,10), d = parseInt(dEl.value,10), w = parseInt(wEl.value,10);
+  if(isNaN(n)||isNaN(d)||isNaN(w)||d===0||w===0){ outEl.textContent = '—'; return; }
+  let resultN = n;
+  let resultD = d * w;
+  const g = _gcdFD(resultN, resultD);
+  if(g !== 0){ resultN = resultN / g; resultD = resultD / g; }
+  outEl.textContent = resultN + '/' + resultD;
+  outEl.style.transform = 'scale(1.15)';
+  setTimeout(()=>{ outEl.style.transform = 'scale(1)'; }, 200);
+}
+
+function _gcdFMul(a, b){ a=Math.abs(a); b=Math.abs(b); while(b){ [a,b]=[b, a%b]; } return a || 1; }
+function _runFMul(){
+  const n1El = document.getElementById('fmulNum1');
+  const d1El = document.getElementById('fmulDen1');
+  const n2El = document.getElementById('fmulNum2');
+  const d2El = document.getElementById('fmulDen2');
+  const outEl = document.getElementById('fmulOutput');
+  if(!n1El || !outEl) return;
+  const n1 = parseInt(n1El.value,10), d1 = parseInt(d1El.value,10);
+  const n2 = parseInt(n2El.value,10), d2 = parseInt(d2El.value,10);
+  if(isNaN(n1)||isNaN(d1)||isNaN(n2)||isNaN(d2)||d1===0||d2===0){ outEl.textContent = '—'; return; }
+  let resultN = n1 * n2;
+  let resultD = d1 * d2;
+  const g = _gcdFMul(resultN, resultD);
+  if(g !== 0){ resultN = resultN / g; resultD = resultD / g; }
+  outEl.textContent = resultN + '/' + resultD;
+  outEl.style.transform = 'scale(1.15)';
+  setTimeout(()=>{ outEl.style.transform = 'scale(1)'; }, 200);
+}
+
+function _gcdFA(a, b){ a=Math.abs(a); b=Math.abs(b); while(b){ [a,b]=[b, a%b]; } return a || 1; }
+function _runFA(){
+  const n1El = document.getElementById('faNum1');
+  const d1El = document.getElementById('faDen1');
+  const n2El = document.getElementById('faNum2');
+  const d2El = document.getElementById('faDen2');
+  const opEl = document.getElementById('faOp');
+  const outEl = document.getElementById('faOutput');
+  if(!n1El || !outEl) return;
+  const n1 = parseInt(n1El.value,10), d1 = parseInt(d1El.value,10);
+  const n2 = parseInt(n2El.value,10), d2 = parseInt(d2El.value,10);
+  if(isNaN(n1)||isNaN(d1)||isNaN(n2)||isNaN(d2)||d1===0||d2===0){ outEl.textContent = '—'; return; }
+  const commonDen = (d1*d2) / _gcdFA(d1,d2);
+  const scaledN1 = n1 * (commonDen/d1);
+  const scaledN2 = n2 * (commonDen/d2);
+  let resultN = opEl.value === 'add' ? scaledN1 + scaledN2 : scaledN1 - scaledN2;
+  let resultD = commonDen;
+  const g = _gcdFA(resultN, resultD);
+  if(g !== 0){ resultN = resultN / g; resultD = resultD / g; }
+  outEl.textContent = resultN + '/' + resultD;
+  outEl.style.transform = 'scale(1.15)';
+  setTimeout(()=>{ outEl.style.transform = 'scale(1)'; }, 200);
+}
+
+function _runFC(){
+  const n1El = document.getElementById('fcNum1');
+  const d1El = document.getElementById('fcDen1');
+  const n2El = document.getElementById('fcNum2');
+  const d2El = document.getElementById('fcDen2');
+  const outEl = document.getElementById('fcOutput');
+  if(!n1El || !outEl) return;
+  const n1 = parseFloat(n1El.value), d1 = parseFloat(d1El.value);
+  const n2 = parseFloat(n2El.value), d2 = parseFloat(d2El.value);
+  if(isNaN(n1)||isNaN(d1)||isNaN(n2)||isNaN(d2)||d1===0||d2===0){ outEl.textContent = '—'; return; }
+  const cross1 = n1 * d2;
+  const cross2 = n2 * d1;
+  let symbol = '=';
+  if(cross1 > cross2) symbol = '>';
+  else if(cross1 < cross2) symbol = '<';
+  outEl.textContent = n1+'/'+d1+' '+symbol+' '+n2+'/'+d2;
+  outEl.style.transform = 'scale(1.1)';
+  setTimeout(()=>{ outEl.style.transform = 'scale(1)'; }, 200);
+}
+
+function _gcd(a, b){ a=Math.abs(a); b=Math.abs(b); while(b){ [a,b]=[b, a%b]; } return a || 1; }
+function _runFS(){
+  const numEl = document.getElementById('fsNum');
+  const denEl = document.getElementById('fsDen');
+  const outEl = document.getElementById('fsOutput');
+  if(!numEl || !denEl || !outEl) return;
+  let n = parseInt(numEl.value, 10);
+  let d = parseInt(denEl.value, 10);
+  if(isNaN(n) || isNaN(d) || d===0){ outEl.textContent = '—'; return; }
+  const g = _gcd(n, d);
+  const sn = n / g, sd = d / g;
+  outEl.textContent = sn + '/' + sd;
+  outEl.style.transform = 'scale(1.15)';
+  setTimeout(()=>{ outEl.style.transform = 'scale(1)'; }, 200);
+}
+
+function _fmApply(input, op, val){
+  if(isNaN(input) || isNaN(val)) return input;
+  switch(op){
+    case 'add': return input + val;
+    case 'sub': return input - val;
+    case 'mul': return input * val;
+    case 'div': return val !== 0 ? input / val : input;
+    default: return input;
+  }
+}
+function _runFM(){
+  const inputEl = document.getElementById('fmInput');
+  const outputEl = document.getElementById('fmOutput');
+  if(!inputEl || !outputEl) return;
+  let val = parseFloat(inputEl.value);
+  const op1 = document.getElementById('fmOp1').value;
+  const val1 = parseFloat(document.getElementById('fmVal1').value);
+  const op2 = document.getElementById('fmOp2').value;
+  const val2 = parseFloat(document.getElementById('fmVal2').value);
+  let result = _fmApply(val, op1, val1);
+  result = _fmApply(result, op2, val2);
+  outputEl.textContent = Number.isInteger(result) ? result : result.toFixed(2);
+  outputEl.style.transform = 'scale(1.15)';
+  setTimeout(()=>{ outputEl.style.transform = 'scale(1)'; }, 200);
+}
+
+function _printAll(){
+  const container = document.getElementById('printContainer');
+  let html = '';
+  _LS.forEach((s,i)=>{
+    html += `<div class="print-page">
+      <div class="gr-banner">
+        <div class="gr-banner-title">Lesson 20: Translation</div>
+        <div class="gr-banner-sub">Slide ${i+1} of ${_LS.length}</div>
+      </div>
+      <div class="lesson-card">
+        <div class="slide-title">${s.t}</div>
+        ${s.h}
+      </div>
+    </div>`;
+  });
+  container.innerHTML = html;
+  container.querySelectorAll('[id^="ty-list-"]').forEach(el=>{
+    const bid = el.id.replace('ty-list-','');
+    if(_TY[bid]){
+      let h='';
+      _TY[bid].forEach((item,i)=>{
+        h += `<div class="ty-q-card"><div class="ty-question">${i+1}. ${item.q}</div><div class="ty-row"><input placeholder="Your answer"/></div></div>`;
+      });
+      el.innerHTML = h;
+    }
+  });
+  container.querySelectorAll('[id]').forEach(el=>{ el.id = 'print-'+el.id; });
+  setTimeout(()=>{ window.print(); }, 150);
+}
+</script>
+</body>
+</html>
